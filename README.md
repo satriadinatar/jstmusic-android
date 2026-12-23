@@ -7,7 +7,10 @@ Android 8.0 (API 26) or newer.
 
 ## Status
 
-In development. [docs/STATUS.md](docs/STATUS.md) lists what works and what is next.
+Version 0.1.0, a first release for testers: search, background playback, queue, shuffle, radio, synced lyrics and public
+playlists. Download the APK from [Releases](https://github.com/satriadinatar/jstmusic-android/releases). It has only been
+tested on an Android 16 emulator so far. [docs/STATUS.md](docs/STATUS.md) lists what works and what is next, and
+[docs/DAFTAR-CEK-PENGUJI.md](docs/DAFTAR-CEK-PENGUJI.md) is the checklist for testers, in Indonesian.
 
 ## Modules
 

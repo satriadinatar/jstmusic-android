@@ -21,10 +21,14 @@ No Google sign-in and no account library.
       150% font, dark theme, Indonesian, another app playing while the network returns
 - [x] Independent review; its six main findings are fixed
 
+- [x] The same end-to-end test with the CI-built APK of `v0.1.0`, plus 12 minutes with the screen off in forced deep Doze
+- [x] History, CI logs and artifacts scanned; repository public and release published
+
 ## To do
 
-- [ ] Tag `v0.1.0`, then repeat the end-to-end test with the CI-built APK
-- [ ] History scan, then make the repository public and publish the release
+- [ ] Results from testers with real phones (see [DAFTAR-CEK-PENGUJI.md](DAFTAR-CEK-PENGUJI.md)): headsets, battery savers,
+      Android versions other than 16
+- [ ] Ideas: save the queue, recent searches, limit the lyrics cache
 
 ## Decisions
 

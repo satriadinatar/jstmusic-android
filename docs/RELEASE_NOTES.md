@@ -8,6 +8,11 @@ First release, for testing with friends.
 - Synced lyrics
 - Open public playlists and albums
 
+Not tested yet: real phones, Bluetooth headsets, the battery savers of phone makers, and Android versions other than 16.
+
+Known limits: the queue is not saved when the app closes completely, there is no sign-in or library, and lyrics from the
+fallback service can belong to another version of a song.
+
 To install, download the APK below and open it. Android asks for permission to install apps from this source.
 `SHA256SUMS.txt` holds the checksum. Source code for this version: the "Source code" archives below (GPL-3.0).
 
