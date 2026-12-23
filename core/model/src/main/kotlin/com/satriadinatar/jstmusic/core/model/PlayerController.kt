@@ -26,6 +26,7 @@ interface PlayerController {
     /** Separate from [state] because it changes several times a second. Only updated while collected. */
     val positionMs: StateFlow<Long>
 
+    /** Makes [tracks] the queue, in this order: shuffle is turned off. */
     fun play(tracks: List<Track>, startIndex: Int = 0)
 
     /** Plays [track] and fills the queue with its radio. */

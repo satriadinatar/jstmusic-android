@@ -57,9 +57,9 @@ class CollectionTest {
     }
 
     @Test
-    fun `shuffle keeps smart shuffle`() {
+    fun `shuffle works when shuffle was already on`() {
         val player = FakePlayerController(PlayerState(shuffleMode = ShuffleMode.SMART))
         player.playShuffled(SampleTracks)
-        assertEquals(ShuffleMode.SMART, player.state.value.shuffleMode)
+        assertEquals(ShuffleMode.SHUFFLE, player.state.value.shuffleMode)
     }
 }

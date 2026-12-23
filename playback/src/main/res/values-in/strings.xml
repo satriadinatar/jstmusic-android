@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_error_connection">Tidak ada koneksi. Periksa internet Anda lalu coba lagi.</string>
+    <string name="playback_error_song">Lagu ini tidak dapat diputar.</string>
+    <string name="playback_error_skipped">Satu lagu dilewati karena tidak dapat diputar.</string>
+    <string name="playback_error_radio">Lagu berikutnya tidak dapat dimuat.</string>
+    <string name="playback_error_no_more_songs">Tidak ada lagu lagi.</string>
+    <string name="playback_error_smart">Saran lagu tidak dapat dimuat.</string>
+    <string name="playback_error_no_suggestions">Belum ada saran lagu baru.</string>
+    <string name="playback_error_service">Pemutar tidak dapat dijalankan.</string>
+</resources>

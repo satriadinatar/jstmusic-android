@@ -17,7 +17,9 @@ class FakePlayerController(initial: PlayerState = PlayerState()) : PlayerControl
     override fun play(tracks: List<Track>, startIndex: Int) {
         if (tracks.isEmpty()) return
         positionMs.value = 0
-        state.update { old -> old.copy(queue = tracks.map { QueueItem(it) }, isPlaying = true).at(startIndex) }
+        state.update { old ->
+            old.copy(queue = tracks.map { QueueItem(it) }, isPlaying = true, shuffleMode = ShuffleMode.OFF).at(startIndex)
+        }
     }
 
     override fun playWithRadio(track: Track) = play(listOf(track) + SampleTracks.filter { it.id != track.id })

@@ -2,6 +2,10 @@
 <resources>
     <string name="playback_error_connection">No connection. Check your internet and try again.</string>
     <string name="playback_error_song">This song could not be played.</string>
+    <string name="playback_error_skipped">Skipped a song that could not be played.</string>
+    <string name="playback_error_radio">Could not load more songs.</string>
+    <string name="playback_error_no_more_songs">No more songs found.</string>
+    <string name="playback_error_smart">Could not load suggestions.</string>
+    <string name="playback_error_no_suggestions">No new songs to suggest right now.</string>
     <string name="playback_error_service">Playback could not start.</string>
-    <string name="playback_error_not_available">Not available yet.</string>
 </resources>
