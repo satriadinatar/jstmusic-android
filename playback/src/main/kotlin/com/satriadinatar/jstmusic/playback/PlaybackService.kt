@@ -29,6 +29,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Owns the player and the queue. Media3 keeps it in the foreground, with a notification, while
@@ -61,10 +63,12 @@ class PlaybackService : MediaSessionService() {
             onStateChanged = { session?.setSessionExtras(it.toBundle()) },
         )
         network = NetworkMonitor(this) {
-            // Idle connections belong to the old network.
-            dependencies.httpClient.connectionPool.evictAll()
-            recovery.onNetworkAvailable()
-            engine.onNetworkAvailable()
+            scope.launch {
+                // Idle connections belong to the old network. Closing them is network access too.
+                withContext(Dispatchers.IO) { dependencies.httpClient.connectionPool.evictAll() }
+                recovery.onNetworkAvailable()
+                engine.onNetworkAvailable()
+            }
         }
         recovery = PlaybackRecovery(player, streams, engine, scope, network::isOnline)
         // Recovery first: it must see a song change before the engine reacts to it.

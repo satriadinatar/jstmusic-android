@@ -19,7 +19,7 @@ No Google sign-in and no account library.
 
 ## To do
 
-- [ ] Recovery after losing the network: was about 65 s, because dead connections were reused. Measure again
+- [x] Recovery about 1 s after the network returns or changes (was about 65 s, because dead connections were reused)
 - [ ] Rest of the end-to-end test: albums, artists, long playlists, queue editing, rotation, process kill, swipe-away,
       large font, dark theme, Indonesian
 - [ ] Independent review
