@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_error_connection">No connection. Check your internet and try again.</string>
+    <string name="playback_error_song">This song could not be played.</string>
+    <string name="playback_error_service">Playback could not start.</string>
+    <string name="playback_error_not_available">Not available yet.</string>
+</resources>
