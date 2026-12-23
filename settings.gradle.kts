@@ -33,7 +33,7 @@ include(
     ":core:testing",
     ":core:ui",
     ":data",
-    ":feature:library",
+    ":feature:collection",
     ":feature:player",
     ":feature:search",
     ":playback",

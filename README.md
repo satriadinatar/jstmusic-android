@@ -7,14 +7,7 @@ Android 8.0 (API 26) or newer.
 
 ## Status
 
-| Phase | Content | State |
-|---|---|---|
-| 0 | Module skeleton, contracts, CI, background playback spike | In progress |
-| 1 | Search, stream resolving, background playback, mini player, Now Playing, basic queue | |
-| 2 | Repeat, reorder, shuffle, Smart Shuffle, radio, prefetch, retry | |
-| 3 | Synced lyrics | |
-| 4 | Sign-in, Home, Charts, Library, history, playlists, likes | |
-| 5 | Offline downloads, loudness normalisation, sleep timer | |
+In development. [docs/STATUS.md](docs/STATUS.md) lists what works and what is next.
 
 ## Modules
 

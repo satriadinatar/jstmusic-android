@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.satriadinatar.jstmusic.feature.library"
+    namespace = "com.satriadinatar.jstmusic.feature.collection"
 }
 
 dependencies {

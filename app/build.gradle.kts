@@ -31,7 +31,7 @@ dependencies {
     implementation(projects.core.testing)
     implementation(projects.core.ui)
     implementation(projects.data)
-    implementation(projects.feature.library)
+    implementation(projects.feature.collection)
     implementation(projects.feature.player)
     implementation(projects.feature.search)
     implementation(projects.playback)

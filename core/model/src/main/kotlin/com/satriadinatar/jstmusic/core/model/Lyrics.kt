@@ -22,7 +22,16 @@ data class Lyrics(
     }
 }
 
+/** One place to look for lyrics. */
+fun interface LyricsProvider {
+    /** Null when this provider has no lyrics for [track]. Throws [java.io.IOException] when it cannot be asked. */
+    suspend fun find(track: Track): Lyrics?
+}
+
 interface LyricsRepository {
-    /** Lyrics for [track], or null when no provider has any. */
+    /**
+     * Lyrics for [track], or null when no provider has any. Throws [java.io.IOException] only when
+     * nothing was found and at least one provider could not be asked, so retrying makes sense.
+     */
     suspend fun lyricsFor(track: Track): Lyrics?
 }

@@ -6,6 +6,8 @@ import androidx.test.runner.AndroidJUnitRunner
 import com.satriadinatar.jstmusic.core.innertube.newHttpClient
 import com.satriadinatar.jstmusic.core.model.ResolvedAudioStream
 import com.satriadinatar.jstmusic.core.model.StreamResolver
+import com.satriadinatar.jstmusic.core.testing.FakeMusicCatalog
+import com.satriadinatar.jstmusic.core.testing.FakePlayHistory
 import okhttp3.OkHttpClient
 
 /** Starts tests in [PlaybackTestApplication], which lets each test choose where streams come from. */
@@ -22,4 +24,6 @@ class PlaybackTestApplication : Application(), PlaybackDependencies {
         override suspend fun resolve(videoId: String) = this@PlaybackTestApplication.resolve(videoId)
     }
     override val httpClient: OkHttpClient by lazy { newHttpClient() }
+    override val catalog = FakeMusicCatalog()
+    override val playHistory = FakePlayHistory()
 }
