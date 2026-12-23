@@ -16,13 +16,13 @@ No Google sign-in and no account library.
 - [x] Release signing and release workflow (a `v*` tag builds a draft release)
 - [x] Minified, signed release build works on the emulator: search, play, radio, lyrics, shuffle, media keys, next song
       with the screen off
+- [x] Recovery about 1 s after the network returns or changes (was about 65 s, because dead connections were reused)
+- [x] End-to-end test of a local release build: a 493-song playlist, queue editing, rotation, process kill, swipe-away,
+      150% font, dark theme, Indonesian, another app playing while the network returns
+- [x] Independent review; its six main findings are fixed
 
 ## To do
 
-- [x] Recovery about 1 s after the network returns or changes (was about 65 s, because dead connections were reused)
-- [ ] Rest of the end-to-end test: albums, artists, long playlists, queue editing, rotation, process kill, swipe-away,
-      large font, dark theme, Indonesian
-- [ ] Independent review
 - [ ] Tag `v0.1.0`, then repeat the end-to-end test with the CI-built APK
 - [ ] History scan, then make the repository public and publish the release
 
