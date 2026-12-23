@@ -7,7 +7,6 @@ import com.satriadinatar.jstmusic.core.model.Track
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
@@ -63,7 +62,8 @@ class CachingLyricsRepositoryTest {
             repository(gives(null), fails, fails).lyricsFor(song)
             fail("Expected an exception")
         } catch (e: IOException) {
-            assertSame(offline, e)
+            // Not the same object: coroutines may copy an exception that crosses threads.
+            assertEquals(offline.message, e.message)
         }
     }
 
