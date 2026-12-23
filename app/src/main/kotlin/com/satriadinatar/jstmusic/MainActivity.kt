@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            JstMusicTheme { JstMusicApp(app.catalog, app.player) }
+            JstMusicTheme { JstMusicApp(app.catalog, app.lyrics, app.player) }
         }
     }
 
