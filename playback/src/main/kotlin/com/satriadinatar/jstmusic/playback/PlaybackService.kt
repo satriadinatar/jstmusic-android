@@ -61,6 +61,8 @@ class PlaybackService : MediaSessionService() {
             onStateChanged = { session?.setSessionExtras(it.toBundle()) },
         )
         network = NetworkMonitor(this) {
+            // Idle connections belong to the old network.
+            dependencies.httpClient.connectionPool.evictAll()
             recovery.onNetworkAvailable()
             engine.onNetworkAvailable()
         }

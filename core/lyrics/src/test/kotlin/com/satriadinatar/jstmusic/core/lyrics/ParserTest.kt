@@ -62,6 +62,12 @@ class ParserTest {
     }
 
     @Test
+    fun `keeps background vocals apart in TTML`() {
+        val line = """<p begin="1"><span begin="1">poor boy</span><span ttm:role="x-bg"><span>Poor boy</span></span></p>"""
+        assertEquals("poor boy Poor boy", TtmlParser.parse(line, "Test")!!.lines.single().text)
+    }
+
+    @Test
     fun `reads TTML lines`() {
         val lyrics = TtmlParser.parse(
             """

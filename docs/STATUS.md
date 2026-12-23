@@ -10,19 +10,20 @@ No Google sign-in and no account library.
 
 - [x] Toolchain, module skeleton, contracts in `:core:model`, fakes
 - [x] CI: unit tests, lint, debug APK
-- [x] Stream resolver, checked against live YouTube Music from a desktop
+- [x] Stream resolver, catalog and lyrics, checked against live YouTube Music
+- [x] Queue engine, radio, shuffle, retry; 10 instrumented playback tests pass on the API 36 emulator
+- [x] Search, collection, Now Playing, queue and lyrics screens, wired together
+- [x] Release signing and release workflow (a `v*` tag builds a draft release)
+- [x] Minified, signed release build works on the emulator: search, play, radio, lyrics, shuffle, media keys, next song
+      with the screen off
 
 ## To do
 
-- [x] Playback spike on the API 36 emulator: a real song keeps playing and buffering with the screen off, the app in the
-      background, and in forced deep Doze
-- [ ] `:core:innertube` catalog, `:core:lyrics`
-- [ ] `:core:queue`, radio, shuffle, retry in `:playback`
-- [ ] Search, collection, Now Playing, queue and lyrics screens
-- [ ] App wiring and navigation
-- [ ] Release signing and release workflow
-- [ ] End-to-end test of the CI-built APK on the emulator
+- [ ] Recovery after losing the network: was about 65 s, because dead connections were reused. Measure again
+- [ ] Rest of the end-to-end test: albums, artists, long playlists, queue editing, rotation, process kill, swipe-away,
+      large font, dark theme, Indonesian
 - [ ] Independent review
+- [ ] Tag `v0.1.0`, then repeat the end-to-end test with the CI-built APK
 - [ ] History scan, then make the repository public and publish the release
 
 ## Decisions

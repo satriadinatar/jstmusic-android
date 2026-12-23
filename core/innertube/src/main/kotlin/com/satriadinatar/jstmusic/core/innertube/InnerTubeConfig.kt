@@ -23,4 +23,6 @@ fun newHttpClient(): OkHttpClient = OkHttpClient.Builder()
     .connectionSpecs(listOf(ConnectionSpec.MODERN_TLS))
     .connectTimeout(Duration.ofSeconds(10))
     .readTimeout(Duration.ofSeconds(15))
+    // Finds connections that died with their network. Otherwise every request on one waits for its timeout.
+    .pingInterval(Duration.ofSeconds(10))
     .build()

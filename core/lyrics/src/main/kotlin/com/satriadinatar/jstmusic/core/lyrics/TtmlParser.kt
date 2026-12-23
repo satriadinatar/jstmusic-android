@@ -12,6 +12,9 @@ internal object TtmlParser {
         """<p\b[^>]*\bbegin="([^"]+)"[^>]*>(.*?)</p>""",
         setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL),
     )
+
+    /** Background vocals follow the main ones without a space. */
+    private val backgroundVocals = Regex("""<span\b[^>]*\brole="x-bg"[^>]*>""", RegexOption.IGNORE_CASE)
     private val tag = Regex("""<[^>]+>""")
     private val spaces = Regex("""\s+""")
     private val entity = Regex("""&(#x[0-9a-fA-F]{1,6}|#\d{1,7}|amp|apos|quot|lt|gt);""")
@@ -19,7 +22,7 @@ internal object TtmlParser {
     fun parse(xml: String, source: String): Lyrics? {
         val lines = paragraph.findAll(xml).mapNotNull { match ->
             val (begin, content) = match.destructured
-            val text = decodeEntities(content.replace(tag, "")).replace(spaces, " ").trim()
+            val text = decodeEntities(content.replace(backgroundVocals, " ").replace(tag, "")).replace(spaces, " ").trim()
             val startMs = milliseconds(begin)
             if (text.isEmpty() || startMs == null) null else LyricLine(startMs, text)
         }.sortedBy { it.startMs }.toList()
