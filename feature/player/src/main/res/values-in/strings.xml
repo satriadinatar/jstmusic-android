@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_play">Putar</string>
+    <string name="player_pause">Jeda</string>
+    <string name="player_next">Lagu berikutnya</string>
+    <string name="player_previous">Lagu sebelumnya</string>
+    <string name="player_open">Buka pemutar</string>
+    <string name="player_close">Tutup pemutar</string>
+    <string name="player_dismiss_error">Tutup pesan</string>
+    <string name="player_nothing_playing">Tidak ada yang diputar.</string>
+    <string name="player_position">Posisi lagu</string>
+    <string name="player_position_of">%1$s dari %2$s</string>
+    <string name="player_tab_song">Lagu</string>
+    <string name="player_tab_queue">Antrean</string>
+    <string name="player_tab_lyrics">Lirik</string>
+    <string name="player_shuffle_off">Acak mati</string>
+    <string name="player_shuffle_on">Acak aktif</string>
+    <string name="player_shuffle_smart">Acak pintar</string>
+    <string name="player_repeat_off">Ulangi mati</string>
+    <string name="player_repeat_all">Ulangi semua</string>
+    <string name="player_repeat_one">Ulangi lagu ini</string>
+    <plurals name="queue_songs">
+        <item quantity="other">%d lagu</item>
+    </plurals>
+    <string name="queue_reshuffle">Acak ulang</string>
+    <string name="queue_recommended">Rekomendasi</string>
+    <string name="queue_remove">Hapus %1$s</string>
+    <string name="queue_move">Seret untuk memindahkan %1$s</string>
+    <string name="queue_move_up">Pindahkan ke atas</string>
+    <string name="queue_move_down">Pindahkan ke bawah</string>
+    <string name="lyrics_not_found">Lirik lagu ini tidak ditemukan.</string>
+    <string name="lyrics_failed">Lirik tidak dapat dimuat. Periksa internet Anda lalu coba lagi.</string>
+    <string name="lyrics_source">Lirik dari %1$s</string>
+    <string name="lyrics_seek">Putar dari sini</string>
+</resources>

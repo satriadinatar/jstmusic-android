@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_more_options">Opsi lain untuk %1$s</string>
+    <string name="ui_play_next">Putar berikutnya</string>
+    <string name="ui_add_to_queue">Tambahkan ke antrean</string>
+    <string name="ui_start_radio">Mulai radio</string>
+    <string name="ui_will_play_next">Diputar berikutnya</string>
+    <string name="ui_added_to_queue">Ditambahkan ke antrean</string>
+    <string name="ui_now_playing">Sedang diputar</string>
+    <string name="ui_explicit">Eksplisit</string>
+    <string name="ui_explicit_badge">E</string>
+    <string name="ui_retry">Coba lagi</string>
+    <string name="ui_loading">Memuat</string>
+</resources>

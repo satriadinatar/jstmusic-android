@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collection_back">Back</string>
+    <string name="collection_play">Play</string>
+    <string name="collection_shuffle">Shuffle</string>
+    <plurals name="collection_songs">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <string name="collection_empty">There are no songs here.</string>
+    <string name="collection_failed">Could not load the songs. Check your internet and try again.</string>
+</resources>

@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="search_hint">Songs, artists, albums</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_idle">Search for a song, artist, album or playlist.</string>
     <string name="search_failed">Search failed. Check your internet and try again.</string>
+    <string name="search_more_failed">Could not load more results.</string>
+    <string name="search_no_results">No results for “%1$s”</string>
+    <string name="search_for">Search for “%1$s”</string>
+    <string name="search_fill_in">Edit “%1$s”</string>
+    <string name="search_showing_for">Showing results for “%1$s”</string>
+    <string name="search_did_you_mean">Did you mean “%1$s”?</string>
+    <string name="search_see_all">See all</string>
+    <string name="search_top_result">Top result</string>
+    <string name="search_all">All</string>
+    <string name="search_songs">Songs</string>
+    <string name="search_artists">Artists</string>
+    <string name="search_albums">Albums</string>
+    <string name="search_playlists">Playlists</string>
+    <string name="search_videos">Videos</string>
 </resources>

@@ -3,4 +3,34 @@
     <string name="player_play">Play</string>
     <string name="player_pause">Pause</string>
     <string name="player_next">Next song</string>
+    <string name="player_previous">Previous song</string>
+    <string name="player_open">Open player</string>
+    <string name="player_close">Close player</string>
+    <string name="player_dismiss_error">Dismiss message</string>
+    <string name="player_nothing_playing">Nothing is playing.</string>
+    <string name="player_position">Position in the song</string>
+    <string name="player_position_of">%1$s of %2$s</string>
+    <string name="player_tab_song">Song</string>
+    <string name="player_tab_queue">Queue</string>
+    <string name="player_tab_lyrics">Lyrics</string>
+    <string name="player_shuffle_off">Shuffle off</string>
+    <string name="player_shuffle_on">Shuffle on</string>
+    <string name="player_shuffle_smart">Smart shuffle</string>
+    <string name="player_repeat_off">Repeat off</string>
+    <string name="player_repeat_all">Repeat all</string>
+    <string name="player_repeat_one">Repeat this song</string>
+    <plurals name="queue_songs">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <string name="queue_reshuffle">Reshuffle</string>
+    <string name="queue_recommended">Recommended</string>
+    <string name="queue_remove">Remove %1$s</string>
+    <string name="queue_move">Drag to move %1$s</string>
+    <string name="queue_move_up">Move up</string>
+    <string name="queue_move_down">Move down</string>
+    <string name="lyrics_not_found">No lyrics found for this song.</string>
+    <string name="lyrics_failed">Could not load the lyrics. Check your internet and try again.</string>
+    <string name="lyrics_source">Lyrics from %1$s</string>
+    <string name="lyrics_seek">Play from here</string>
 </resources>

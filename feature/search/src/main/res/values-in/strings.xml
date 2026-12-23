@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_hint">Lagu, artis, album</string>
+    <string name="search_clear">Hapus pencarian</string>
+    <string name="search_idle">Cari lagu, artis, album, atau playlist.</string>
+    <string name="search_failed">Pencarian gagal. Periksa internet Anda lalu coba lagi.</string>
+    <string name="search_more_failed">Hasil lainnya tidak dapat dimuat.</string>
+    <string name="search_no_results">Tidak ada hasil untuk “%1$s”</string>
+    <string name="search_for">Cari “%1$s”</string>
+    <string name="search_fill_in">Ubah “%1$s”</string>
+    <string name="search_showing_for">Menampilkan hasil untuk “%1$s”</string>
+    <string name="search_did_you_mean">Mungkin maksud Anda “%1$s”?</string>
+    <string name="search_see_all">Lihat semua</string>
+    <string name="search_top_result">Hasil teratas</string>
+    <string name="search_all">Semua</string>
+    <string name="search_songs">Lagu</string>
+    <string name="search_artists">Artis</string>
+    <string name="search_albums">Album</string>
+    <string name="search_playlists">Playlist</string>
+    <string name="search_videos">Video</string>
+</resources>

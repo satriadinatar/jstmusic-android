@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collection_back">Kembali</string>
+    <string name="collection_play">Putar</string>
+    <string name="collection_shuffle">Acak</string>
+    <plurals name="collection_songs">
+        <item quantity="other">%d lagu</item>
+    </plurals>
+    <string name="collection_empty">Tidak ada lagu di sini.</string>
+    <string name="collection_failed">Lagu tidak dapat dimuat. Periksa internet Anda lalu coba lagi.</string>
+</resources>
