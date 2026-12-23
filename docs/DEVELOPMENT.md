@@ -27,7 +27,10 @@ Warnings fail the build, in Kotlin and in lint.
 ```bash
 ~/Android/Sdk/emulator/emulator -avd jst_api36 -no-window -no-audio -no-boot-anim &
 ~/Android/Sdk/platform-tools/adb wait-for-device
-./gradlew :playback:connectedDebugAndroidTest
+./gradlew :playback:assembleDebugAndroidTest
+adb install -r -t playback/build/outputs/apk/androidTest/debug/playback-debug-androidTest.apk
+adb shell am instrument -w \
+  com.satriadinatar.jstmusic.playback.test/com.satriadinatar.jstmusic.playback.PlaybackTestRunner
 ```
 
 The build is sized for a 14 GB machine. Do not run Android Studio, the emulator and several Gradle builds at once.

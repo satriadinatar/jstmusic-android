@@ -1,0 +1,67 @@
+name: Release
+
+# Pushing a tag such as v0.1.0 builds a signed APK and attaches it to a draft release.
+# Test that exact APK, then publish the draft by hand.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: Build signed APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # Creates the draft release.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          # Release builds never reuse outputs written by other workflow runs.
+          cache-disabled: true
+
+      - name: Check that the tag matches the app version
+        run: |
+          version=$(sed -nE 's/^ *versionName = "(.+)"$/\1/p' app/build.gradle.kts)
+          test "$GITHUB_REF_NAME" = "v$version"
+
+      - name: Test and lint
+        run: ./gradlew test lint
+
+      - name: Build the signed APK
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEYSTORE_FILE: ${{ runner.temp }}/release.p12
+        run: |
+          umask 077
+          trap 'rm -f "$RELEASE_KEYSTORE_FILE"' EXIT
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$RELEASE_KEYSTORE_FILE"
+          # The configuration cache would write the password to disk.
+          ./gradlew assembleRelease --no-configuration-cache
+
+      - name: Verify the signature
+        run: |
+          mkdir dist
+          apk="dist/JstMusic-$GITHUB_REF_NAME.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          "$ANDROID_HOME"/build-tools/36.0.0/apksigner verify --print-certs "$apk"
+          cd dist && sha256sum ./*.apk | sed 's|\./||' > SHA256SUMS.txt
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "JstMusic $GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md

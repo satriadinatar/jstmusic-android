@@ -59,19 +59,21 @@ class PlaybackServiceTest {
         assertFalse(power.isInteractive)
     }
 
+    // Each test uses its own song ids, because the service may outlive a test and caches streams by id.
+
     @Test
     fun fallsBackToTheProgressiveStream() {
         application.resolve = { id -> stream(id, hls = "asset:///missing.m3u8", progressive = "asset:///tone.m4a") }
-        onMain { controller.play(listOf(track("a"))) }
+        onMain { controller.play(listOf(track("fallback"))) }
 
         await { it.isPlaying && !it.isLoading && it.errorMessage == null }
-        assertEquals("a", controller.state.value.currentTrack?.id)
+        assertEquals("fallback", controller.state.value.currentTrack?.id)
     }
 
     @Test
     fun reportsASongThatCannotBePlayed() {
         application.resolve = { throw MusicException.Unplayable("ERROR", "Gone") }
-        onMain { controller.play(listOf(track("a"))) }
+        onMain { controller.play(listOf(track("broken"))) }
 
         val state = await { it.errorMessage != null && !it.isPlaying }
         assertEquals(application.getString(R.string.playback_error_song), state.errorMessage)

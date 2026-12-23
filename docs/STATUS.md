@@ -14,7 +14,8 @@ No Google sign-in and no account library.
 
 ## To do
 
-- [ ] Playback spike on the API 36 emulator, screen off
+- [x] Playback spike on the API 36 emulator: a real song keeps playing and buffering with the screen off, the app in the
+      background, and in forced deep Doze
 - [ ] `:core:innertube` catalog, `:core:lyrics`
 - [ ] `:core:queue`, radio, shuffle, retry in `:playback`
 - [ ] Search, collection, Now Playing, queue and lyrics screens

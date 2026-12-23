@@ -3,6 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Set by the release workflow only. Without them the release APK is left unsigned.
+val releaseKeystore = providers.environmentVariable("RELEASE_KEYSTORE_FILE")
+val releasePassword = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD")
+
 android {
     namespace = "com.satriadinatar.jstmusic"
 
@@ -13,11 +17,23 @@ android {
         versionName = "0.1.0"
     }
 
+    signingConfigs {
+        if (releaseKeystore.isPresent) {
+            create("release") {
+                storeFile = file(releaseKeystore.get())
+                storePassword = releasePassword.get()
+                keyAlias = "jstmusic"
+                keyPassword = releasePassword.get()
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
         }
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
