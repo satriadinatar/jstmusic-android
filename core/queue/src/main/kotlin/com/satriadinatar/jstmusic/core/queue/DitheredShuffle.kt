@@ -1,6 +1,7 @@
 package com.satriadinatar.jstmusic.core.queue
 
 import com.satriadinatar.jstmusic.core.model.QueueItem
+import java.util.PriorityQueue
 import kotlin.random.Random
 
 /**
@@ -35,17 +36,30 @@ private fun merge(groups: List<List<QueueItem>>, previousGroup: Int, random: Ran
     var last = previousGroup
 
     fun left(group: Int) = groups[group].size - taken[group]
-    fun earliest(except: Int): Int? = groups.indices
-        .filter { it != except && left(it) > 0 }
-        .minByOrNull { slots[it][taken[it]] }
+
+    // The groups with songs left, by the slot of their next song.
+    val upNext = PriorityQueue(compareBy<Int> { slots[it][taken[it]] }).apply { addAll(groups.indices) }
+
+    // How many groups have a given number of songs left, to know the largest without searching.
+    val groupsLeft = IntArray(total + 1)
+    groups.forEach { groupsLeft[it.size]++ }
+    var most = groups.maxOf { it.size }
 
     for (remaining in total downTo 1) {
+        while (groupsLeft[most] == 0) most--
         // A group holding more than half of what is left must go now, or its songs pile up at the end.
-        val largest = groups.indices.maxBy(::left)
-        val isUrgent = left(largest) * 2 > remaining && (largest != last || left(largest) == remaining)
-        val next = if (isUrgent) largest else earliest(except = last) ?: largest
+        val dominant = if (most * 2 > remaining) groups.indices.first { left(it) == most } else NONE
+        val next = if (dominant != NONE && (dominant != last || most == remaining)) {
+            dominant.also(upNext::remove)
+        } else {
+            val first = upNext.remove()
+            if (first == last && upNext.isNotEmpty()) upNext.remove().also { upNext += first } else first
+        }
+        groupsLeft[left(next)]--
         result += groups[next][taken[next]]
         taken[next]++
+        groupsLeft[left(next)]++
+        if (left(next) > 0) upNext += next
         last = next
     }
     return result

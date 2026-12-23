@@ -18,4 +18,5 @@
     <string name="search_albums">Album</string>
     <string name="search_playlists">Playlist</string>
     <string name="search_videos">Video</string>
+    <string name="search_about">Tentang, privasi, dan lisensi</string>
 </resources>

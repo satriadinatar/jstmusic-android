@@ -35,6 +35,8 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup and [docs/PLAYBACK.md](
 ## Security
 
 - HTTPS only (TLS 1.2+); cleartext traffic is blocked by the network security config.
+- Opening the lyrics sends the song's title, artist, length and video ID to unison.betterlyrics.org and, if needed, the
+  title, artist and length to lrclib.net. Everything else goes to YouTube Music only.
 - No backup or device transfer of app data.
 - Stream URLs, cookies and authorization headers are never logged.
 - No secrets, account data or signing keys in this repository. Report problems privately to the repository owner.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_license">Klien YouTube Music gratis. Anda boleh memakai, mempelajari, membagikan, dan mengubahnya di bawah GNU General Public License versi 3. Aplikasi ini tanpa jaminan apa pun dan tidak berafiliasi dengan YouTube atau Google.</string>
+    <string name="about_source">Kode sumber versi ini</string>
+    <string name="about_privacy_title">Privasi</string>
+    <string name="about_privacy">JstMusic tidak memakai akun, iklan, atau pelacakan. Pencarian dan pemutaran dikirim ke YouTube Music. Saat Anda membuka lirik, judul, artis, dan durasi lagu dikirim ke unison.betterlyrics.org beserta ID videonya, dan ke lrclib.net bila perlu. Riwayat lagu hanya disimpan di HP ini.</string>
+    <string name="about_credits_title">Berdasarkan</string>
+    <string name="about_credits">Sebagian JstMusic diturunkan dari ytm-rs karya grapedjuice dan para kontributornya (GPL-3.0).</string>
+    <string name="about_ytm_rs">ytm-rs di GitHub</string>
+    <string name="about_libraries_title">Pustaka</string>
+    <string name="about_libraries">AndroidX, Jetpack Compose, Media3, dan Room (The Android Open Source Project); Kotlin, coroutines, dan serialization (JetBrains); OkHttp dan Okio (Square); Coil (Coil Contributors); Guava dan Accompanist (Google); JSpecify. Semuanya di bawah Apache License 2.0.</string>
+</resources>

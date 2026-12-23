@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">JstMusic</string>
+    <string name="app_name" translatable="false">JstMusic</string>
+    <string name="about_app" translatable="false">JstMusic %1$s</string>
+    <string name="about_license">A free YouTube Music client. You may use, study, share and change it under the GNU General Public License, version 3. It comes without any warranty. It is not affiliated with YouTube or Google.</string>
+    <string name="about_source">Source code of this version</string>
+    <string name="about_gpl" translatable="false">GNU General Public License 3.0</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_privacy">JstMusic has no account, ads or tracking. Searches and playback go to YouTube Music. When you open the lyrics, the title, artist and length of the song go to unison.betterlyrics.org, together with its video ID, and to lrclib.net if needed. Songs you played are remembered on this phone only.</string>
+    <string name="about_credits_title">Based on</string>
+    <string name="about_credits">Parts of JstMusic are derived from ytm-rs by grapedjuice and contributors (GPL-3.0).</string>
+    <string name="about_ytm_rs">ytm-rs on GitHub</string>
+    <string name="about_libraries_title">Libraries</string>
+    <string name="about_libraries">AndroidX, Jetpack Compose, Media3 and Room (The Android Open Source Project); Kotlin, coroutines and serialization (JetBrains); OkHttp and Okio (Square); Coil (Coil Contributors); Guava and Accompanist (Google); JSpecify. All under the Apache License 2.0.</string>
+    <string name="about_apache" translatable="false">Apache License 2.0</string>
 </resources>

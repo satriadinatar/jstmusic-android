@@ -67,6 +67,15 @@ class ParserTest {
         assertEquals("poor boy Poor boy", TtmlParser.parse(line, "Test")!!.lines.single().text)
     }
 
+    @Test(timeout = 5_000)
+    fun `gives up quickly on broken TTML`() {
+        for (piece in listOf("<p begin=\"1\">x", "<p ", "<", "<p begin=\"1\" ", "<span role=\"x-bg\" ")) {
+            assertNull(TtmlParser.parse(piece.repeat(2_000_000 / piece.length), "Test"))
+        }
+        val tags = "<p begin=\"1\">" + "<span ".repeat(300_000) + "</p>"
+        assertEquals(1, TtmlParser.parse(tags, "Test")!!.lines.size)
+    }
+
     @Test
     fun `reads TTML lines`() {
         val lyrics = TtmlParser.parse(

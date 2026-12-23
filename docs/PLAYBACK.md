@@ -53,7 +53,9 @@ ExoPlayer's own shuffle mode is not used and not offered to other controllers.
 | The server is unreachable although a network is reported | Tries again at once, then up to 5 times with growing delays |
 | Radio or suggestions fail | Music goes on. The user sees a message only after asking for them |
 
-Swiping the app away keeps the music playing, or waiting for the network. When paused, the service stops.
+Swiping the app away keeps the music playing. When paused or waiting for the network, the service stops.
+
+Music goes on by itself only if the network returns within 10 minutes and no other app plays audio by then.
 
 Media3 keeps the service in the foreground for 10 minutes after playback stops. After a longer network outage Android
 may end the service, and the music does not come back by itself.
@@ -64,5 +66,5 @@ Standard actions are normal Media3 player commands. The rest are custom session 
 radio, select a chip, cycle shuffle, reshuffle. Shuffle mode, chips and messages come back as session extras
 (`EngineState`).
 
-The service is exported so that the system, headsets and watches can control it. Custom commands are accepted only from
+The service is not exported: the system, headsets and watches control it through the media session. Custom commands are accepted only from
 this app's own package and user id, and media items only if they carry a `jstmusic://track/` address.

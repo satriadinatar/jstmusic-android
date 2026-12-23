@@ -3,6 +3,8 @@ package com.satriadinatar.jstmusic.playback
 import android.content.ComponentName
 import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.annotation.StringRes
 import androidx.media3.common.Player
@@ -31,7 +33,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.yield
 import java.util.concurrent.ExecutionException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -165,9 +166,9 @@ class MediaPlayerController(private val context: Context, private val scope: Cor
     }
 
     private fun request(action: SessionAction, args: Bundle = Bundle.EMPTY) = send {
-        // Media3 sends player commands when the main thread is next free, but custom ones at once.
+        // Media3 sends player commands from a message to the main thread, but custom ones at once.
         // Letting the earlier commands go first keeps the order the user gave them in.
-        yield()
+        awaitPostedMessages()
         it.sendCustomCommand(action.command, args)
     }
 
@@ -246,6 +247,14 @@ private val Notice.Kind.text: Int
         Notice.Kind.SMART_FAILED -> R.string.playback_error_smart
         Notice.Kind.NO_SUGGESTIONS -> R.string.playback_error_no_suggestions
     }
+
+/**
+ * Returns after the messages already posted to the main thread. `yield()` does not do this: its
+ * asynchronous message overtakes the others while a frame is pending.
+ */
+private suspend fun awaitPostedMessages() = suspendCancellableCoroutine { continuation ->
+    Handler(Looper.getMainLooper()).post { continuation.resume(Unit) }
+}
 
 private suspend fun <T> ListenableFuture<T>.await(): T = suspendCancellableCoroutine { continuation ->
     addListener(

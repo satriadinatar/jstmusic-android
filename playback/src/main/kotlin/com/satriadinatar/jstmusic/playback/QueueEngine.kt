@@ -58,7 +58,7 @@ internal class QueueEngine(
     private val onStateChanged: (EngineState) -> Unit,
 ) {
     /** A wish to move on that waits for radio songs. [from] is the row it was made on. */
-    private class PendingNext(val from: String, val otherwise: Notice.Kind?)
+    private class PendingNext(val from: String, val otherwise: Notice.Kind?, val onNothing: () -> Unit)
 
     var state = EngineState()
         private set(value) {
@@ -96,6 +96,7 @@ internal class QueueEngine(
         chipJob?.cancel()
         smartJob?.cancel()
         reportsFill = false
+        pendingNext?.onNothing()
         pendingNext = null
         originalIds = null
         skipsSmart = false
@@ -153,12 +154,12 @@ internal class QueueEngine(
 
     /**
      * Moves on, loading radio songs first when the queue has run out. If that brings nothing, the
-     * user sees [otherwise], or else why there are no more songs.
+     * user sees [otherwise], or else why there are no more songs, and [onNothing] is called.
      */
-    fun next(otherwise: Notice.Kind? = null) {
+    fun next(otherwise: Notice.Kind? = null, onNothing: () -> Unit = {}) {
         if (playlist.skipToNext()) return
         val playing = playlist.current ?: return
-        pendingNext = PendingNext(playing.id, otherwise)
+        pendingNext = PendingNext(playing.id, otherwise, onNothing)
         fill()
     }
 
@@ -237,7 +238,9 @@ internal class QueueEngine(
         pendingNext = null
         // Another song was picked while the radio was loading.
         if (pending.from != playlist.current?.id) return
-        if (!playlist.skipToNext()) show(pending.otherwise ?: problem ?: Notice.Kind.NO_MORE_SONGS)
+        if (playlist.skipToNext()) return
+        pending.onNothing()
+        show(pending.otherwise ?: problem ?: Notice.Kind.NO_MORE_SONGS)
     }
 
     private fun replaceUpcoming(tracks: List<Track>) {

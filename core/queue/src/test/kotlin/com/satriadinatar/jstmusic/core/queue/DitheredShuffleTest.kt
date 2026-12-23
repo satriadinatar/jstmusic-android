@@ -51,6 +51,13 @@ class DitheredShuffleTest {
         assertNotEquals(items, ditheredShuffle(items, null, Random(7)))
     }
 
+    @Test(timeout = 5_000)
+    fun `is quick for a huge playlist`() {
+        val items = List(20_000) { song("$it", artist = "${it % 8_000}", album = "$it") }
+
+        assertEquals(items.toSet(), ditheredShuffle(items, null, Random(1)).toSet())
+    }
+
     private fun song(id: String, artist: String, album: String? = null) =
         QueueItem(Track(id = id, title = id, artist = artist, album = album), id = id)
 }

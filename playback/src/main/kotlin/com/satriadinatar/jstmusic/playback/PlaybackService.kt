@@ -2,6 +2,7 @@ package com.satriadinatar.jstmusic.playback
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.media.AudioManager
 import android.os.Bundle
 import android.os.Process
 import android.util.Log
@@ -70,7 +71,11 @@ class PlaybackService : MediaSessionService() {
                 engine.onNetworkAvailable()
             }
         }
-        recovery = PlaybackRecovery(player, streams, engine, scope, network::isOnline)
+        recovery = PlaybackRecovery(
+            player, streams, engine, scope,
+            isOnline = network::isOnline,
+            isOtherAudioPlaying = getSystemService(AudioManager::class.java)::isMusicActive,
+        )
         // Recovery first: it must see a song change before the engine reacts to it.
         player.addListener(recovery)
         player.addListener(EngineEvents(player))
@@ -110,13 +115,13 @@ class PlaybackService : MediaSessionService() {
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
 
-    /** Swiping the app away stops the service, unless music is playing or about to. */
+    /** Swiping the app away stops the service, unless music is playing. It also ends a wait for the network. */
     override fun onTaskRemoved(rootIntent: Intent?) {
         val player = session?.player
         val isActive = player != null && player.playWhenReady &&
             (player.playbackState == Player.STATE_READY || player.playbackState == Player.STATE_BUFFERING)
         // Android kills a service that outlives its task without being in the foreground.
-        if (!isPlaybackOngoing || !(isActive || recovery.isWaiting)) pauseAllPlayersAndStopSelf()
+        if (!isPlaybackOngoing || !isActive) pauseAllPlayersAndStopSelf()
     }
 
     override fun onDestroy() {
@@ -207,7 +212,7 @@ class PlaybackService : MediaSessionService() {
         private fun <T> unknownItems(): ListenableFuture<T> =
             Futures.immediateFailedFuture(UnsupportedOperationException("Unknown media item"))
 
-        /** The service is exported, so any app may connect. The user id cannot be faked. */
+        /** Other apps can reach the session through the system. The user id cannot be faked. */
         private fun MediaSession.ControllerInfo.isThisApp(): Boolean =
             packageName == this@PlaybackService.packageName && uid == Process.myUid()
     }

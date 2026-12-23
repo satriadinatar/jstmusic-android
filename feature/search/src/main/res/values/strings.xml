@@ -18,4 +18,5 @@
     <string name="search_albums">Albums</string>
     <string name="search_playlists">Playlists</string>
     <string name="search_videos">Videos</string>
+    <string name="search_about">About, privacy and licenses</string>
 </resources>

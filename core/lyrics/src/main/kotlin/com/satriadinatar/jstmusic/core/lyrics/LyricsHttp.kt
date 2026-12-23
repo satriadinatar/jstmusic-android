@@ -16,6 +16,7 @@ import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
+import okhttp3.ResponseBody
 import java.io.IOException
 import java.time.Duration
 import kotlin.coroutines.resume
@@ -34,7 +35,7 @@ internal class LyricsHttp(client: OkHttpClient) {
         val request = Request.Builder().url(url).header("User-Agent", USER_AGENT).build()
         val body = http.newCall(request).await { response ->
             when {
-                response.isSuccessful -> response.body.string()
+                response.isSuccessful -> response.body.limitedString()
                 response.code == 404 -> null
                 else -> throw IOException("Lyrics service answered HTTP ${response.code}")
             }
@@ -51,8 +52,16 @@ internal class LyricsHttp(client: OkHttpClient) {
         }
     }
 
+    private fun ResponseBody.limitedString(): String {
+        if (source().request(MAX_BYTES + 1)) throw IOException("The lyrics are too large")
+        return string()
+    }
+
     private companion object {
         const val USER_AGENT = "JstMusic-Android"
+
+        /** Word-by-word lyrics of a long song stay far below this. */
+        const val MAX_BYTES = 2L * 1024 * 1024
     }
 }
 

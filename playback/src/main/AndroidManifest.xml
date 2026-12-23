@@ -8,13 +8,11 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application>
-        <!-- Exported so the system, headsets and watches can control playback. -->
+        <!-- Not exported: the system, headsets and watches control playback through the media session. -->
         <service
             android:name=".PlaybackService"
-            android:exported="true"
-            android:foregroundServiceType="mediaPlayback"
-            tools:ignore="ExportedService"
-            xmlns:tools="http://schemas.android.com/tools">
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
             <intent-filter>
                 <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>

@@ -30,7 +30,7 @@ class CachingLyricsRepository(
         var failure: IOException? = null
         for (provider in providers) {
             val found = try {
-                provider.find(track)
+                withContext(Dispatchers.Default) { provider.find(track) }
             } catch (e: IOException) {
                 failure = failure ?: e
                 null

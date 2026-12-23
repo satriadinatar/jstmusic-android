@@ -48,6 +48,12 @@ private data class CollectionRoute(
     fun toCard() = SearchHit.Card(browseId, SearchHit.Kind.valueOf(kind), title, subtitle, artworkUrl)
 }
 
+@Serializable
+private data object AboutRoute
+
+@Serializable
+private data class LicenseRoute(val name: String)
+
 @Composable
 fun JstMusicApp(catalog: MusicCatalog, lyrics: LyricsRepository, player: PlayerController) {
     val navigation = rememberNavController()
@@ -75,7 +81,17 @@ fun JstMusicApp(catalog: MusicCatalog, lyrics: LyricsRepository, player: PlayerC
                     contentPadding = padding,
                     onOpen = { navigation.navigate(CollectionRoute(it)) { launchSingleTop = true } },
                     player = player,
+                    onAbout = { navigation.navigate(AboutRoute) { launchSingleTop = true } },
                 )
+            }
+            composable<AboutRoute> {
+                AboutScreen(
+                    onOpenLicense = { navigation.navigate(LicenseRoute(it.name)) { launchSingleTop = true } },
+                    contentPadding = padding,
+                )
+            }
+            composable<LicenseRoute> { route ->
+                LicenseScreen(License.valueOf(route.toRoute<LicenseRoute>().name), contentPadding = padding)
             }
             composable<CollectionRoute> { route ->
                 val card = route.toRoute<CollectionRoute>().toCard()

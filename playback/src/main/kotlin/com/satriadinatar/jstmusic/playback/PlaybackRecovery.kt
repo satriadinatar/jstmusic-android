@@ -1,5 +1,6 @@
 package com.satriadinatar.jstmusic.playback
 
+import android.os.SystemClock
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -24,14 +25,16 @@ internal class PlaybackRecovery(
     private val engine: QueueEngine,
     private val scope: CoroutineScope,
     private val isOnline: () -> Boolean,
+    private val isOtherAudioPlaying: () -> Boolean,
 ) : Player.Listener {
     private val policy = FailurePolicy()
     private var isSkipping = false
     private var reloadedId: String? = null
     private var retryJob: Job? = null
     private var retries = 0
+    private var waitingSince = 0L
 
-    /** Stopped only for lack of a network, and going on by itself once there is one. */
+    /** Stopped only for lack of a network, and going on by itself if there soon is one. */
     var isWaiting = false
         private set
 
@@ -51,7 +54,7 @@ internal class PlaybackRecovery(
             Step.SKIP -> {
                 isSkipping = true
                 engine.show(Notice.Kind.SONG_SKIPPED)
-                engine.next(otherwise = Notice.Kind.SONG_FAILED)
+                engine.next(otherwise = Notice.Kind.SONG_FAILED, onNothing = { isSkipping = false })
             }
             Step.GIVE_UP -> engine.show(Notice.Kind.SONG_FAILED)
         }
@@ -77,7 +80,19 @@ internal class PlaybackRecovery(
 
     fun onNetworkAvailable() {
         retries = 0
-        if (isWaiting) player.recoverFromIdle()
+        // Both the wait and an empty queue that wants radio songs would start music now.
+        if (player.playbackState == Player.STATE_IDLE || player.playbackState == Player.STATE_ENDED) goOnOrGiveUp()
+    }
+
+    /** Without audio focus the player is not told that the user has moved on to another app. */
+    private fun goOnOrGiveUp() {
+        val isTooLate = isWaiting && SystemClock.elapsedRealtime() - waitingSince > MAX_WAIT_MS
+        if (isTooLate || isOtherAudioPlaying()) {
+            isWaiting = false
+            player.pause()
+        } else if (isWaiting) {
+            player.recoverFromIdle()
+        }
     }
 
     private fun reload(item: MediaItem) {
@@ -92,6 +107,7 @@ internal class PlaybackRecovery(
     }
 
     private fun waitForNetwork() {
+        if (retries == 0) waitingSince = SystemClock.elapsedRealtime()
         isWaiting = true
         // Automatic retries must not bring back a message the user has dismissed.
         if (retries == 0) engine.show(Notice.Kind.NO_CONNECTION)
@@ -100,7 +116,7 @@ internal class PlaybackRecovery(
         retries++
         retryJob = scope.launch {
             delay(RETRY_DELAY_MS * retries)
-            player.recoverFromIdle()
+            goOnOrGiveUp()
         }
     }
 
@@ -114,6 +130,9 @@ internal class PlaybackRecovery(
     private companion object {
         const val RETRY_DELAY_MS = 5_000L
         const val MAX_RETRIES = 5
+
+        /** Music that starts by itself later than this is a surprise. */
+        const val MAX_WAIT_MS = 10 * 60_000L
     }
 }
 
