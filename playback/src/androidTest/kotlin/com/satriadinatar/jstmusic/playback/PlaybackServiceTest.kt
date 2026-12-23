@@ -51,6 +51,12 @@ class PlaybackServiceTest {
         application.catalog.songs = emptyList()
         if (controller.state.value.isPlaying) onMain { controller.togglePlayPause() }
         await { !it.isPlaying }
+        // The next test may get the same service.
+        while (controller.state.value.repeatMode != RepeatMode.OFF) {
+            val old = controller.state.value.repeatMode
+            onMain { controller.cycleRepeatMode() }
+            await { it.repeatMode != old }
+        }
         // Radio songs requested earlier may still arrive.
         awaitTrue {
             onMain { controller.state.value.queue.indices.reversed().forEach(controller::removeAt) }
