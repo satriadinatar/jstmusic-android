@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -173,7 +174,8 @@ class PlaybackServiceTest {
         awaitPosition { it > before }
         watch.cancel()
 
-        assertTrue(seen.all { it.isPlaying && !it.isLoading && it.currentTrack == songs[3] })
+        val interruptions = seen.filterNot { it.isPlaying && !it.isLoading && it.currentTrack == songs[3] }
+        assertEquals(emptyList<PlayerState>(), interruptions)
     }
 
     @Test
@@ -204,8 +206,10 @@ class PlaybackServiceTest {
     private fun stream(id: String, hls: String? = null, progressive: String? = null) =
         ResolvedAudioStream(id, hlsUrl = hls, progressiveUrl = progressive, userAgent = "test")
 
-    private fun await(condition: (PlayerState) -> Boolean): PlayerState =
-        runBlocking { withTimeout(TIMEOUT_MS) { controller.state.first(condition) } }
+    private fun await(condition: (PlayerState) -> Boolean): PlayerState = runBlocking {
+        withTimeoutOrNull(TIMEOUT_MS) { controller.state.first(condition) }
+            ?: throw AssertionError("Timed out at ${controller.positionMs.value} ms in ${controller.state.value}")
+    }
 
     private fun awaitPosition(condition: (Long) -> Boolean): Long =
         runBlocking { withTimeout(TIMEOUT_MS) { controller.positionMs.first(condition) } }

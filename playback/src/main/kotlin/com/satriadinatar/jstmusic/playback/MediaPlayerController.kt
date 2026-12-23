@@ -221,7 +221,8 @@ class MediaPlayerController(private val context: Context, private val scope: Cor
         private var queueChanged = false
 
         override fun onTimelineChanged(timeline: Timeline, reason: Int) {
-            if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) queueChanged = true
+            // Whatever the reason: the session merges updates and passes on only the last one's reason.
+            queueChanged = true
         }
 
         override fun onEvents(player: Player, events: Player.Events) {
